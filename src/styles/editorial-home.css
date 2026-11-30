@@ -80,3 +80,26 @@ a{color:inherit;text-decoration:none}
 .intro{padding-top:clamp(40px,6vw,88px)}
 .bar .name{color:var(--red)}
 .pillars h3::before{content:"";display:inline-block;width:7px;height:7px;background:var(--red);margin-right:10px;vertical-align:.2em}
+
+/* about + contact laid out like a Müller-Brockmann concert poster:
+   title top-left, open field, names and a small two-column table anchored to the bottom */
+.sheet{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);grid-template-rows:auto 1fr auto;min-height:clamp(620px,92vh,900px);padding:clamp(90px,10vw,140px) 0 clamp(40px,5vw,64px)}
+.sheet-title{grid-column:1/-1;font-weight:400;font-size:clamp(30px,3.7vw,47px);line-height:1;letter-spacing:-.022em}
+.sheet-field{grid-column:7/-1;align-self:center;font-size:clamp(20px,2vw,26px);line-height:1.15;letter-spacing:-.012em;max-width:22em;padding:56px 0}
+.sheet-field i{display:block;width:12px;height:12px;background:var(--red);margin-bottom:24px}
+.sheet-names{grid-column:1/7;align-self:end;list-style:none;font-size:min(clamp(30px,3.7vw,47px),3.1vw);line-height:1.08;letter-spacing:-.022em;overflow-wrap:anywhere}
+.sheet-names a{transition:color .2s}
+.sheet-names a:hover{color:var(--red)}
+.sheet-table{grid-column:7/-1;align-self:end;display:grid;grid-template-columns:minmax(120px,1fr) 2.6fr;column-gap:var(--gap);row-gap:14px;font-size:13.5px;line-height:1.4}
+.sheet-table dd{color:#333;max-width:34em}
+.sheet-table .sp{margin-top:18px}
+.sheet-table dd a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;transition:color .2s}
+.sheet-table dd a:hover{color:var(--red)}
+.copy{display:block;font-size:12.5px;color:var(--muted);padding:0 0 40px}
+@media (max-width:760px){
+  .sheet{grid-template-columns:1fr;min-height:0;row-gap:40px;padding-top:80px}
+  .sheet-field,.sheet-names,.sheet-table{grid-column:1/-1}
+  .sheet-field{padding:0}
+  .sheet-names{font-size:clamp(22px,6.6vw,34px)}
+  .sheet-table{grid-template-columns:1fr 2fr}
+}
