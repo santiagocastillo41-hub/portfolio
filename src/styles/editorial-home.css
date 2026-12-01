@@ -105,3 +105,4 @@ a{color:inherit;text-decoration:none}
   .js .item{transform:none}
   .item figure{transition:none}
 }
+.label{font-size:var(--big);line-height:1.2}
