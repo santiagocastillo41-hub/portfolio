@@ -104,3 +104,4 @@ a{color:inherit;text-decoration:none}
   .item figure{transition:none}
 }
 .label{font-size:var(--big);line-height:1.2}
+h2.label{font-weight:400;align-self:start}
