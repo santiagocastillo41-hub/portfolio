@@ -780,18 +780,6 @@ footer{background:#fff;border-top:0;padding:24px 0 40px}
   .tradeoff.tradeoff .cost{margin-top:auto}
   .tradeoff.tradeoff > .body{margin-bottom:var(--s-3)}
 }
-/* Intro text in columns: no half-empty screen */
-@media (min-width:900px){
-  .summary.summary{grid-template-columns:1fr!important;gap:48px!important}
-  .summary.summary > div:first-child{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-  .summary.summary > div:first-child > .card{margin-top:0!important}
-  .grid-3 + div.rise[style*="--measure"],.summary.summary > div:last-child{max-width:none!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;align-items:start}
-  :is(.grid-3 + div.rise[style*="--measure"],.summary.summary > div:last-child):has(> p:nth-of-type(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
-  :is(.grid-3 + div.rise[style*="--measure"],.summary.summary > div:last-child):has(> p.body:nth-of-type(5)){grid-template-columns:repeat(4,minmax(0,1fr))}
-  :is(.grid-3 + div.rise[style*="--measure"],.summary.summary > div:last-child) > :is(h2,h3,.eyebrow){grid-column:1/-1}
-  :is(.grid-3 + div.rise[style*="--measure"],.summary.summary > div:last-child) > p{max-width:none!important}
-  :is(.grid-3 + div.rise[style*="--measure"],.summary.summary > div:last-child) > p.body{margin-top:var(--s-3,24px)!important}
-}
 </style>
 <link rel="stylesheet" href="/motion.css"><script src="/vendor/lenis.min.js" defer></script><script src="/motion.js" defer></script></head>
 <body>
