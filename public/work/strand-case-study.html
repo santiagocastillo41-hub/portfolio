@@ -380,7 +380,7 @@ footer{padding:var(--s-8) 0 var(--s-12);border-top:1px solid var(--line);backgro
 .foot-inner{display:flex;justify-content:space-between;gap:var(--s-4);font-size:var(--t-micro);color:var(--ink-2)}
 
 /* ── MOTION ────────────────────────────────────────────────── */
-.rise{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.rise{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(0.23,1,0.32,1),transform .6s cubic-bezier(0.23,1,0.32,1)}
 .rise.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   .rise{opacity:1;transform:none;transition:none}
@@ -755,7 +755,7 @@ footer{background:#fff;border-top:0;padding:24px 0 40px}
 .ed-bar .mid{display:contents}
 @media (max-width:900px){.ed-bar .mid{display:none}}
 </style>
-</head>
+<link rel="stylesheet" href="/motion.css"><script src="/vendor/lenis.min.js" defer></script><script src="/motion.js" defer></script></head>
 <body>
 
 <!-- NAV -->

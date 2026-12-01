@@ -82,3 +82,20 @@ a{color:inherit;text-decoration:none}
 .pillars h3::before{content:"";display:inline-block;width:7px;height:7px;background:var(--red);margin-right:10px;vertical-align:.2em}
 /* facts: equal space between items, not equal columns */
 @media (min-width:701px){.facts{display:flex;justify-content:space-between;gap:24px}}
+
+/* motion: one entrance on load, cards reveal once on scroll */
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1)}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}}
+@keyframes fade{from{opacity:0}}
+.intro h1{animation:enter .7s var(--ease-out) both}
+.intro .who{animation:enter .7s var(--ease-out) .08s both}
+.js .item{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
+.js .row .item:nth-child(2){transition-delay:.08s}
+.js .item.in{opacity:1;transform:none}
+.item img{transition:transform .9s var(--ease-out)}
+.item:hover img{transform:none}
+@media (hover:hover) and (pointer:fine){.item:hover img{transform:scale(1.02)}}
+@media (prefers-reduced-motion:reduce){
+  .intro h1,.intro .who{animation-name:fade}
+  .js .item{transform:none}
+}
