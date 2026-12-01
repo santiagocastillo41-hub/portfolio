@@ -41,6 +41,10 @@ const ogImage = new URL('/og/home-v3.jpg', Astro.site);
 		<!-- Vercel Web Analytics: page views, no cookies -->
 		<script is:inline>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 		<script is:inline defer src="/_vercel/insights/script.js"></script>
+		<link rel="stylesheet" href="/motion.css">
+		<script is:inline>document.documentElement.classList.add("js")</script>
+		<script is:inline src="/vendor/lenis.min.js" defer></script>
+		<script is:inline src="/motion.js" defer></script>
 	</head>
 	<body>
 <div class="wrap">
@@ -77,7 +81,7 @@ const ogImage = new URL('/og/home-v3.jpg', Astro.site);
   <section class="about" id="about">
     <p class="label">about</p>
     <div>
-      <p class="lead">I help product teams find clarity in complexity and turn it into experiences that are intuitive, purposeful and built to scale. Currently at Banco de Córdoba, leading UX for corporate banking.</p>
+      <p class="lead">I design banking and B2B products people can use without having to think about them. At Banco de Córdoba I have full ownership of the features I work on, from framing the problem with the business to the shipped flow.</p>
       <div class="pillars">
         <div><h3>Background</h3><p>Hands-on, daily work with founders at small startups, and with product owners and business teams at one of Argentina’s leading banks, an organization of more than 2,000 people.</p></div>
         <div><h3>What I do</h3><p>UX strategy, interaction design and design systems, turning complex domains into products that are intuitive and built to scale.</p></div>
@@ -102,5 +106,15 @@ const ogImage = new URL('/og/home-v3.jpg', Astro.site);
     <small>©2026 Santiago Castillo</small>
   </footer>
 </div>
+
+<script is:inline>
+/* reveal project cards once as they enter the viewport */
+(function(){
+  var items=document.querySelectorAll('.item');
+  if(!('IntersectionObserver' in window)){items.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
+  items.forEach(function(e){io.observe(e)});
+})();
+</script>
 	</body>
 </html>

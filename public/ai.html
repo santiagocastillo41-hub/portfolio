@@ -126,11 +126,11 @@ p{margin:0}
   color:#fff;display:grid;place-items:center;font-size:11px}
 .nav-links{display:flex;align-items:center;gap:var(--s-4);font-size:15px}
 .nav-links a:not(.btn){text-decoration:none;color:var(--ink-2)}
-.nav-links a:not(.btn):hover{color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.nav-links a:not(.btn):hover{color:var(--ink)}}
 .btn{display:inline-flex;align-items:center;white-space:nowrap;height:40px;padding:0 18px;
   border-radius:var(--r-pill);background:var(--accent-grad);color:#fff;font-size:15px;font-weight:500;
   text-decoration:none;transition:filter .12s,transform .12s}
-.btn:hover{filter:brightness(1.06)}
+@media (hover:hover) and (pointer:fine){.btn:hover{filter:brightness(1.06)}}
 .btn:active{transform:translateY(1px)}
 .hero{padding:var(--s-8) 0 var(--s-12)}
 .back{display:flex;align-items:center;gap:8px;width:fit-content;height:36px;padding:0 16px 0 12px;
@@ -138,7 +138,7 @@ p{margin:0}
   background:var(--surface);color:var(--ink-2);font-size:14px;font-weight:500;text-decoration:none;
   transition:border-color .15s ease,color .15s ease}
 .back svg{color:var(--accent-text);flex:none}
-.back:hover{color:var(--ink);border-color:var(--accent-edge)}
+@media (hover:hover) and (pointer:fine){.back:hover{color:var(--ink);border-color:var(--accent-edge)}}
 .hero h1{max-width:24ch}
 .hero .lead{margin-top:var(--s-3);max-width:54ch}
 .meta{margin-top:var(--s-6)}
@@ -219,14 +219,14 @@ figcaption{margin-top:10px;font-size:var(--t-micro);color:var(--ink-2);max-width
 .pivot dd{margin:0;font-size:15px;line-height:1.5;color:var(--ink-2)}
 .next{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);
   padding:var(--s-8) 0;border-top:1px solid var(--line);text-decoration:none}
-.next:hover h3{color:var(--accent-text)}
+@media (hover:hover) and (pointer:fine){.next:hover h3{color:var(--accent-text)}}
 .next h3{transition:color .15s}
 .next-label{font-size:var(--t-micro);color:var(--ink-2);margin-bottom:6px}
 .next-arrow{width:48px;height:48px;flex:none;border-radius:var(--r-pill);border:1px solid var(--line);
   display:grid;place-items:center}
 footer{padding:var(--s-8) 0 var(--s-12);border-top:1px solid var(--line);background:var(--paper)}
 .foot-inner{display:flex;justify-content:space-between;gap:var(--s-4);font-size:var(--t-micro);color:var(--ink-2)}
-.rise{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.rise{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(0.23,1,0.32,1),transform .6s cubic-bezier(0.23,1,0.32,1)}
 .rise.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   .rise{opacity:1;transform:none;transition:none}
@@ -448,12 +448,12 @@ h3{font-size:var(--t-lead);letter-spacing:-.012em;line-height:1.2}
 .ed-bar a{text-decoration:none}
 .ed-bar .mid{justify-self:center;display:flex;gap:1.4em}
 .ed-bar > a:last-child{justify-self:end}
-.ed-bar a:hover{opacity:.55}
+@media (hover:hover) and (pointer:fine){.ed-bar a:hover{opacity:.55}}
 .ed-bar .name{color:#E2231A}
 .back{border:1px solid var(--line);background:#fff;height:32px;padding:0 12px 0 10px;margin-bottom:32px;border-radius:var(--r-pill);
   font-family:var(--mono);font-size:var(--t-micro);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);font-weight:400}
 .back svg{color:var(--ink-2)}
-.back:hover{color:var(--ink);border-color:#cfcfcf}
+@media (hover:hover) and (pointer:fine){.back:hover{color:var(--ink);border-color:#cfcfcf}}
 
 /* hero */
 .hero{padding:32px 0 96px}
@@ -574,9 +574,9 @@ figcaption{font-size:var(--t-small);color:var(--ink-2);line-height:1.5}
 
 /* next case as a large card */
 .next{border:1px solid var(--line);border-radius:var(--r-lg);padding:40px;margin:96px 0 32px;background:#fff;transition:box-shadow .2s ease}
-.next:hover{box-shadow:0 2px 8px rgba(0,0,0,.04)}
+@media (hover:hover) and (pointer:fine){.next:hover{box-shadow:0 2px 8px rgba(0,0,0,.04)}}
 .next h3{font-size:var(--t-h1);letter-spacing:-.022em}
-.next:hover h3{color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.next:hover h3{color:var(--ink)}}
 .next-arrow{width:56px;height:56px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--accent)}
 footer{background:#fff;border-top:0;padding:24px 0 40px}
 .foot-inner{font-family:var(--mono);font-size:var(--t-micro);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
@@ -620,13 +620,11 @@ footer{background:#fff;border-top:0;padding:24px 0 40px}
 .orb-wrap{position:relative;width:100%;max-width:440px;aspect-ratio:1;justify-self:center}
 #orb{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media (max-width:900px){.ai-hero{grid-template-columns:1fr;gap:16px}.orb-wrap{max-width:280px;margin-top:24px}}
-</style></head>
+</style><style>/* no section numbers */.band .head::before{content:none;display:none}</style><style>/* more room in the stage cards */.stages{gap:24px}.stage.card{padding:40px}.stage{grid-template-columns:200px 1fr 1fr;gap:40px}.stage .who{gap:16px}.stage .who div{padding:24px}.stage .who p{margin-top:10px;line-height:1.6}@media (max-width:900px){.stage{grid-template-columns:1fr;gap:24px}.stage.card{padding:28px}.stage .who div{padding:20px}}</style><link rel="stylesheet" href="/motion.css"><script src="/vendor/lenis.min.js" defer></script><script src="/motion.js" defer></script></head>
 <body>
 <nav class="nav"><div class="wrap ed-bar"><a href="/" class="name">santiago castillo</a><span class="mid"><a href="/#work">work</a><a href="/#about">about</a><a href="/ai">ai</a></span><a href="/#contact">contact</a></div></nav>
 <main>
 <section class="hero"><div class="wrap ai-hero"><div class="ai-copy">
-  <a class="back" href="/#about"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> about</a>
-  <span class="pill">Process</span>
   <h1>How I work with AI.</h1>
   <p class="lead">AI is part of every stage of my process, from the first benchmark to the handoff. It makes the work faster and broader. The questions, the decisions and the time with users stay mine.</p>
   <div class="ai-tools"><span class="chip">Claude</span><span class="chip">Claude Code</span><span class="chip">Figma MCP</span><span class="chip">Cursor</span><span class="chip">Figma</span></div>
@@ -638,19 +636,19 @@ footer{background:#fff;border-top:0;padding:24px 0 40px}
   <div class="head rise"><span class="eyebrow">The process</span><h2>Five stages, one workflow</h2>
   <p class="body">Each stage has a clear split: what I do, where AI helps, and what I never hand over.</p></div>
   <div class="stages">
-<article class="card stage rise"><div><p class="num">01 · BEFORE DESIGNING</p><h3>Benchmark</h3></div>
+<article class="card stage rise"><div><p class="num">BEFORE DESIGNING</p><h3>Benchmark</h3></div>
       <div class="who"><div><p class="label">What I do</p><p>I map how other banks and SaaS products solve the same problem: patterns, entry points, wording, edge cases.</p></div></div>
-      <div class="who"><div><p class="label">Where AI helps</p><p>AI scans and structures the references into a side-by-side comparison and flags the patterns that repeat.</p></div><div class="mine"><p class="label">What stays mine</p><p>Which references matter for our users and constraints, and what we deliberately do differently.</p></div></div></article>
-<article class="card stage rise"><div><p class="num">02 · BEFORE DESIGNING</p><h3>UX audits</h3></div>
+      <div class="who"><div><p class="label">Where AI helps</p><p>AI scans and structures the references into a side by side comparison and flags the patterns that repeat.</p></div><div class="mine"><p class="label">What stays mine</p><p>Which references matter for our users and constraints, and what we deliberately do differently.</p></div></div></article>
+<article class="card stage rise"><div><p class="num">BEFORE DESIGNING</p><h3>UX audits</h3></div>
       <div class="who"><div><p class="label">What I do</p><p>I audit the current flow against usability heuristics, accessibility and the design system, screen by screen.</p></div></div>
       <div class="who"><div><p class="label">Where AI helps</p><p>A Claude project holds the full product context, so it can review a flow, list issues by severity and point to the rule each one breaks.</p></div><div class="mine"><p class="label">What stays mine</p><p>Prioritising what is worth fixing now, and checking every finding against what real users actually do.</p></div></div></article>
-<article class="card stage rise"><div><p class="num">03 · DESIGNING</p><h3>Design with the system</h3></div>
+<article class="card stage rise"><div><p class="num">DESIGNING</p><h3>Design with the system</h3></div>
       <div class="who"><div><p class="label">What I do</p><p>With Claude connected to Figma through MCP, I generate screens and variants built from the real design system components and tokens.</p></div></div>
       <div class="who"><div><p class="label">Where AI helps</p><p>It assembles layouts, explores variants of the same screen and fixes inconsistencies in the system itself, inside the Figma file.</p></div><div class="mine"><p class="label">What stays mine</p><p>The direction, the hierarchy and the final pick. Variants are a way to compare options faster, not to decide for me.</p></div></div></article>
-<article class="card stage rise"><div><p class="num">04 · TESTING</p><h3>Prototypes in code</h3></div>
+<article class="card stage rise"><div><p class="num">TESTING</p><h3>Prototypes in code</h3></div>
       <div class="who"><div><p class="label">What I do</p><p>I build working prototypes in Astro and Three.js with Cursor and Claude Code.</p></div></div>
       <div class="who"><div><p class="label">Where AI helps</p><p>It writes and iterates the code, so the team gets something to open, click and test much earlier.</p></div><div class="mine"><p class="label">What stays mine</p><p>What the prototype needs to prove, and what we learn from people using it.</p></div></div></article>
-<article class="card stage rise"><div><p class="num">05 · SHIPPING</p><h3>Handoff</h3></div>
+<article class="card stage rise"><div><p class="num">SHIPPING</p><h3>Handoff</h3></div>
       <div class="who"><div><p class="label">What I do</p><p>I prepare the handoff with development: specs, states, edge cases and acceptance notes for each screen.</p></div></div>
       <div class="who"><div><p class="label">Where AI helps</p><p>It drafts the documentation from the Figma file and the decisions log, and checks that no state or edge case is missing.</p></div><div class="mine"><p class="label">What stays mine</p><p>Reviewing every spec with the developers, and the visual QA of what gets built.</p></div></div></article>
   </div>
@@ -667,7 +665,6 @@ footer{background:#fff;border-top:0;padding:24px 0 40px}
 
 <section class="band band-white"><div class="wrap">
   <div class="callout rise"><p class="label">The line I keep</p><p class="body">AI speeds up the work. The problem framing, the trade-offs, the taste and the conversations with users and developers are still the job, and still mine.</p></div>
-  <a class="next" href="/#work"><div><p class="next-label">See it applied</p><h3>Selected work</h3></div><span class="next-arrow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
 </div></section>
 </main>
 <footer><div class="wrap foot-inner"><span>©2026 Santiago Castillo</span></div></footer>
