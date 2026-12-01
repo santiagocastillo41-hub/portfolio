@@ -94,8 +94,11 @@ a{color:inherit;text-decoration:none}
 /* hover: the frame closes in by a few pixels and the title takes the accent */
 .item figure{clip-path:inset(0);transition:clip-path .4s var(--ease-out)}
 .cap{transition:color .2s ease}
+.item figure.pxh{position:relative}
+.item figure.pxh canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .3s var(--ease-out)}
+.item figure.pxh.on canvas{opacity:1}
 @media (hover:hover) and (pointer:fine){
-  .item:hover figure{clip-path:inset(6px)}
+  .item:hover figure:not(.pxh){clip-path:inset(6px)}
   .item:hover .cap{color:var(--red)}
 }
 @media (prefers-reduced-motion:reduce){
