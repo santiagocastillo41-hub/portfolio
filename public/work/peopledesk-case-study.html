@@ -219,13 +219,13 @@ p{margin:0}
 }
 .nav-links{display:flex;align-items:center;gap:var(--s-4);font-size:15px}
 .nav-links a:not(.btn){text-decoration:none;color:var(--ink-2)}
-.nav-links a:not(.btn):hover{color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.nav-links a:not(.btn):hover{color:var(--ink)}}
 .btn{
   display:inline-flex;align-items:center;white-space:nowrap;height:40px;padding:0 18px;
   border-radius:var(--r-pill);background:var(--accent-grad);color:#fff;
   font-size:15px;font-weight:500;text-decoration:none;transition:filter .12s,transform .12s;
 }
-.btn:hover{filter:brightness(1.06)}
+@media (hover:hover) and (pointer:fine){.btn:hover{filter:brightness(1.06)}}
 .btn:active{transform:translateY(1px)}
 
 /* ── HERO ──────────────────────────────────────────────────── */
@@ -239,7 +239,7 @@ p{margin:0}
   transition:border-color .15s ease,color .15s ease;
 }
 .back svg{color:var(--accent-text);flex:none}
-.back:hover{color:var(--ink);border-color:var(--accent-edge)}
+@media (hover:hover) and (pointer:fine){.back:hover{color:var(--ink);border-color:var(--accent-edge)}}
 .hero h1{max-width:24ch}
 .hero .lead{margin-top:var(--s-3);max-width:54ch}
 .meta{margin-top:var(--s-6)}
@@ -370,7 +370,7 @@ figcaption{margin-top:10px;font-size:var(--t-micro);color:var(--ink-2);max-width
 
 /* ── NEXT ──────────────────────────────────────────────────── */
 .next{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);padding:var(--s-8) 0;border-top:1px solid var(--line);text-decoration:none}
-.next:hover h3{color:var(--accent-text)}
+@media (hover:hover) and (pointer:fine){.next:hover h3{color:var(--accent-text)}}
 .next h3{transition:color .15s}
 .next-label{font-size:var(--t-micro);color:var(--ink-2);margin-bottom:6px}
 .next-arrow{width:48px;height:48px;flex:none;border-radius:var(--r-pill);border:1px solid var(--line);display:grid;place-items:center}
@@ -478,12 +478,12 @@ h3{font-size:var(--t-lead);letter-spacing:-.012em;line-height:1.2}
 .ed-bar a{text-decoration:none}
 .ed-bar .mid{justify-self:center;display:flex;gap:1.4em}
 .ed-bar > a:last-child{justify-self:end}
-.ed-bar a:hover{opacity:.55}
+@media (hover:hover) and (pointer:fine){.ed-bar a:hover{opacity:.55}}
 .ed-bar .name{color:#E2231A}
 .back{border:1px solid var(--line);background:#fff;height:32px;padding:0 12px 0 10px;margin-bottom:32px;border-radius:var(--r-pill);
   font-family:var(--mono);font-size:var(--t-micro);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);font-weight:400}
 .back svg{color:var(--ink-2)}
-.back:hover{color:var(--ink);border-color:#cfcfcf}
+@media (hover:hover) and (pointer:fine){.back:hover{color:var(--ink);border-color:#cfcfcf}}
 
 /* hero */
 .hero{padding:32px 0 96px}
@@ -604,9 +604,9 @@ figcaption{font-size:var(--t-small);color:var(--ink-2);line-height:1.5}
 
 /* next case as a large card */
 .next{border:1px solid var(--line);border-radius:var(--r-lg);padding:40px;margin:96px 0 32px;background:#fff;transition:box-shadow .2s ease}
-.next:hover{box-shadow:0 2px 8px rgba(0,0,0,.04)}
+@media (hover:hover) and (pointer:fine){.next:hover{box-shadow:0 2px 8px rgba(0,0,0,.04)}}
 .next h3{font-size:var(--t-h1);letter-spacing:-.022em}
-.next:hover h3{color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.next:hover h3{color:var(--ink)}}
 .next-arrow{width:56px;height:56px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--accent)}
 footer{background:#fff;border-top:0;padding:24px 0 40px}
 .foot-inner{font-family:var(--mono);font-size:var(--t-micro);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
@@ -631,7 +631,7 @@ footer{background:#fff;border-top:0;padding:24px 0 40px}
 .ed-bar .mid{display:contents}
 @media (max-width:900px){.ed-bar .mid{display:none}}
 </style>
-<style>/* readable measure: body copy stays near 66 characters per line */section :is(p,figcaption,blockquote,dd,li){max-width:51ch!important}/* no section numbers */.band .head::before{content:none;display:none}/* no numbers on cards */.badge,.flowmap .n,.pitem > .n,.ia-num,.loop-num,.fc-n,.flowtag > i,.steps .s > em,.eyebrow > .num{display:none!important}/* decision media without a container */.decision-media .fig-frame{background:transparent!important;border:0!important;border-radius:0!important}.decision-media .live-card .app{background:transparent!important}/* next case without a container */.next{background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding:32px 0 0!important;box-shadow:none!important}.next:hover h3{color:var(--accent)!important}</style><link rel="stylesheet" href="/motion.css"><script src="/vendor/lenis.min.js" defer></script><script src="/motion.js" defer></script></head>
+<style>/* readable measure: body copy stays near 66 characters per line */section :is(p,figcaption,blockquote,dd,li){max-width:51ch!important}/* no section numbers */.band .head::before{content:none;display:none}/* no numbers on cards */.badge,.flowmap .n,.pitem > .n,.ia-num,.loop-num,.fc-n,.flowtag > i,.steps .s > em,.eyebrow > .num{display:none!important}/* decision media without a container */.decision-media .fig-frame{background:transparent!important;border:0!important;border-radius:0!important}.decision-media .live-card .app{background:transparent!important}/* next case without a container */.next{background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding:32px 0 0!important;box-shadow:none!important}@media (hover:hover) and (pointer:fine){.next:hover h3{color:var(--accent)!important}}</style><link rel="stylesheet" href="/motion.css"><script src="/vendor/lenis.min.js" defer></script><script src="/motion.js" defer></script></head>
 <body>
 
 <header class="nav" id="nav">
