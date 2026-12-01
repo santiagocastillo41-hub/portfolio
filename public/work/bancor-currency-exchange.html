@@ -711,7 +711,7 @@ footer{background:#fff;border-top:0;padding:24px 0 40px}
 }
 
 </style>
-<link rel="stylesheet" href="/motion.css"><script src="/vendor/lenis.min.js" defer></script><script src="/motion.js" defer></script></head>
+<style>/* readable measure: body copy stays near 66 characters per line */.body{max-width:58ch}</style><link rel="stylesheet" href="/motion.css"><script src="/vendor/lenis.min.js" defer></script><script src="/motion.js" defer></script></head>
 <body>
 
 <nav class="nav" id="nav">
@@ -765,8 +765,8 @@ footer{background:#fff;border-top:0;padding:24px 0 40px}
       </div>
       <div>
         <h2>What changed</h2>
-        <p class="body" style="margin-top:var(--s-3)">Bancor already let customers buy dollars in the app. Reaching the operation meant passing three screens before an amount could be typed, and the last of them was a form with ten things to resolve: the operation type again, two account selectors, a radio pair asking which currency you were thinking in, the amount, and five derived lines underneath.</p>
-        <p class="body">I rebuilt the input as a single card. The rate sits above the fields, pesos and dollars are a mirrored pair that resolve each other, and the field that leads is always the one being debited. Buy and sell became two entry points rather than a dropdown, so the operation is chosen by tapping instead of declared in a form.</p>
+        <p class="body" style="margin-top:var(--s-3)">Bancor already let customers buy dollars in the app, but an amount could only be typed after three screens. The last one was a form with ten things to resolve: the operation type again, two account selectors, a currency radio, the amount and five derived lines.</p>
+        <p class="body">I rebuilt the input as a single card. The rate sits above two mirrored fields, pesos and dollars, that resolve each other, and the field that leads is always the one being debited. Buy and sell became two entry points instead of a dropdown.</p>
         <p class="body"><strong>Nobody asked for this project.</strong> I built the case for it from the drop-off in the form and what users said they wanted, and took it to the product owner.</p>
       </div>
     </div>
