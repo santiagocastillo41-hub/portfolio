@@ -4,8 +4,6 @@ import '@fontsource-variable/schibsted-grotesk';
 import '../styles/editorial-home.css';
 import { CV_URL, hasCV } from '../lib/cv';
 import portrait from '../assets/home/portrait.jpg';
-import cce from '../assets/home/bancor-currency-exchange.jpg';
-import cbc from '../assets/home/bancor-business-cards.jpg';
 import cpd from '../assets/home/peopledesk.jpg';
 import cst from '../assets/home/strand.jpg';
 import cmt from '../assets/home/matinee.jpg';
@@ -65,8 +63,8 @@ const ogImage = new URL('/og/home-v3.jpg', Astro.site);
 
   <main id="work">
     <div class="row nw">
-      <a class="item narrow" href="/work/bancor-currency-exchange"><figure><Image src={cce} alt="Bancor Currency Exchange" widths={[800,1600]} sizes="(max-width:700px) 100vw, 66vw" loading="eager"/></figure><div class="cap">Bancor Currency Exchange<span>In production, friends &amp; family testing · 2026</span></div></a>
-      <a class="item" href="/work/bancor-business-cards"><figure><Image src={cbc} alt="Bancor Business Cards" widths={[800,1600]} sizes="(max-width:700px) 100vw, 66vw" loading="eager"/></figure><div class="cap">Bancor Business Cards<span>B2B · Enterprise · 2026</span></div></a>
+      <a class="item narrow" href="/work/bancor-currency-exchange"><figure class="px" role="img" aria-label="Pixel illustration in Bancor colours"><canvas data-px="exchange" aria-hidden="true"></canvas></figure><div class="cap">Bancor Currency Exchange<span>In production, friends &amp; family testing · 2026</span></div></a>
+      <a class="item" href="/work/bancor-business-cards"><figure class="px" role="img" aria-label="Pixel illustration in Bancor colours"><canvas data-px="cards" aria-hidden="true"></canvas></figure><div class="cap">Bancor Business Cards<span>B2B · Enterprise · 2026</span></div></a>
     </div>
     <div class="row wn">
       <a class="item" href="/work/peopledesk-case-study"><figure><Image src={cpd} alt="PeopleDesk" widths={[800,1600]} sizes="(max-width:700px) 100vw, 66vw" loading="lazy"/></figure><div class="cap">PeopleDesk<span>B2B SaaS · 2024</span></div></a>
@@ -114,6 +112,55 @@ const ogImage = new URL('/og/home-v3.jpg', Astro.site);
   if(!('IntersectionObserver' in window)){items.forEach(function(e){e.classList.add('in')});return;}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
   items.forEach(function(e){io.observe(e)});
+})();
+</script>
+<script is:inline>
+/* Pixel illustrations for the Bancor cards. Still by default; on hover the
+   clusters trade cells (exchange) or grow in staggered blocks (cards). */
+(function(){
+  var C={ground:'#1F2624',teal:'#00897B',deep:'#005F5A',mint:'#4FD1BD',white:'#F4F3EF',orange:'#F26B21'};
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  var SPECS={
+    exchange:{seed:7,anchors:[[0.05,0.66,0.30,0],[0.95,0.20,0.30,Math.PI]],amp:0.12},
+    cards:{seed:21,anchors:[[0.04,0.36,0.30,0],[0.62,0.04,0.24,2.1],[0.80,0.96,0.26,4.2]],amp:0.08}
+  };
+  document.querySelectorAll('canvas[data-px]').forEach(function(cv){
+    var spec=SPECS[cv.dataset.px],ctx=cv.getContext('2d'),fig=cv.parentElement,item=fig.closest('.item');
+    var cols,rows,cell,jit,single,raf=null,t=0,energy=0,target=0,last=0;
+    function setup(){
+      var w=fig.clientWidth,h=fig.clientHeight,d=window.devicePixelRatio||1;
+      cv.width=Math.round(w*d);cv.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);
+      cell=Math.max(12,Math.round(h/22));cols=Math.ceil(w/cell);rows=Math.ceil(h/cell);
+      var r=rng(spec.seed);jit=[];single=[];
+      for(var i=0;i<cols*rows;i++){jit.push(r());var s=r();single.push(s<0.035?(s<0.006?'orange':s<0.014?'mint':s<0.02?'white':'teal'):null);}
+      draw();
+    }
+    function draw(){
+      var w=fig.clientWidth,h=fig.clientHeight,ar=w/h;
+      ctx.fillStyle=C.ground;ctx.fillRect(0,0,w,h);
+      for(var y=0;y<rows;y++)for(var x=0;x<cols;x++){
+        var i=y*cols+x,j=jit[i],u=(x+0.5)/cols,v=(y+0.5)/rows,col=null;
+        for(var a=0;a<spec.anchors.length;a++){
+          var A=spec.anchors[a],rad=A[2]+spec.amp*energy*Math.sin(t+A[3]);
+          var dx=(u-A[0])*ar,dy=v-A[1],dist=Math.sqrt(dx*dx+dy*dy)+(j-0.5)*0.09;
+          if(dist<rad){var k=dist/rad;col=k<0.42?(j<0.78?'white':'mint'):k<0.9?(j<0.9?'teal':'deep'):(j<0.12?'mint':j<0.2?'orange':'teal');break;}
+        }
+        if(!col&&single[i]){col=single[i];if(energy>0.01&&Math.sin(t*1.7+j*40)>0.6)col=null;}
+        if(col){ctx.fillStyle=C[col];ctx.fillRect(x*cell,y*cell,cell,cell);}
+      }
+    }
+    function loop(now){
+      if(now-last>=90){last=now;energy+=(target-energy)*0.25;t+=0.32;draw();}
+      if(target===0&&energy<0.02){energy=0;t=0;draw();raf=null;return;}
+      raf=requestAnimationFrame(loop);
+    }
+    setup();
+    new ResizeObserver(function(){setup();}).observe(fig);
+    if(reduce||!window.matchMedia('(hover: hover) and (pointer: fine)').matches)return;
+    item.addEventListener('mouseenter',function(){target=1;if(!raf)raf=requestAnimationFrame(loop);});
+    item.addEventListener('mouseleave',function(){target=0;if(!raf)raf=requestAnimationFrame(loop);});
+  });
 })();
 </script>
 	</body>
