@@ -649,6 +649,14 @@ footer{background:#fff;border-top:0;padding:24px 0 40px}
   .tradeoff.tradeoff .cost{margin-top:auto}
   .tradeoff.tradeoff > .body{margin-bottom:var(--s-3)}
 }
+/* Intro: stats in a left column, text beside them (same as Currency Exchange) */
+@media (min-width:900px){
+  .wrap:has(> .grid-3.rise + div.rise[style*="--measure"]){display:grid;grid-template-columns:minmax(240px,300px) 1fr;gap:64px;align-items:start}
+  .wrap > .grid-3.rise:has(+ div.rise[style*="--measure"]){display:flex!important;flex-direction:column;gap:24px!important;margin-bottom:0!important}
+}
+/* Tighter gap between the hero cover and the first section */
+.hero.hero{padding-bottom:48px!important}
+.hero + .band.band,header.hero + main > .band:first-child,.hero + main > .band:first-child{padding-top:72px!important}
 </style>
 <link rel="stylesheet" href="/motion.css"><script src="/vendor/lenis.min.js" defer></script><script src="/motion.js" defer></script></head>
 <body>
